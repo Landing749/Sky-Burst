@@ -644,9 +644,10 @@ async function owner(id,sky){
     $('#sub').innerHTML=[[s/86400,'days'],[s/3600%24,'hrs'],[s/60%60,'min'],[s%60,'sec']].map(([n,l])=>`<b>${n|0}<small>${l}</small></b>`).join('')+`<i>${rk.length} rockets waiting</i>`;
   };
   timer=setInterval(tick,1000);tick();
-  panel.innerHTML=`<button class="go" id="sh">Share my link</button>`+(CONFIG?'':`<button id="pv">Send a test rocket</button><button id="jump">Jump to midnight (demo)</button>`);
+  panel.innerHTML=`<button class="go" id="sh">Share my link</button><button id="ig">Save IG story</button>`+(CONFIG?'':`<button id="pv">Send a test rocket</button><button id="jump">Jump to midnight (demo)</button>`);
   $('#sh').onclick=async()=>{const url=link(id);try{navigator.share?await navigator.share({url,text:'Launch a wish into my New Year sky'}):(await navigator.clipboard.writeText(url),label($('#sh'),'check','Link copied'))}catch{}};
   label($('#sh'),'share','Share my link');
+  label($('#ig'),'share','Save IG story');$('#ig').onclick=()=>{navigator.clipboard?.writeText(link(id)).catch(()=>{});const a=document.createElement('a');a.href='skyburst-story.mp4';a.download='';a.click();label($('#ig'),'check','Saved, link copied')};
   if(!CONFIG){label($('#pv'),'send','Send a test rocket');label($('#jump'),'clock','Jump to midnight (demo)');$('#pv').onclick=()=>friend(id,sky);$('#jump').onclick=()=>{clearInterval(timer);show(id,rk,sky)}}
 }
 async function show(id,rk,sky){
